@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GROWVA — Growth By Design</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --black:#111111;--ivory:#F6F6F6;--green:#50B964;--green-dark:#3a9050;
+    --white:#ffffff;--gray:#888;--gap:2rem;
+  }
+  body{background:var(--black);color:var(--ivory);font-family:'Segoe UI',system-ui,sans-serif;overflow-x:hidden}
+  canvas#bg{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;opacity:.55}
+  section{position:relative;z-index:1}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:99;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 3rem;background:rgba(17,17,17,.7);backdrop-filter:blur(12px);border-bottom:1px solid rgba(80,185,100,.12)}
+  .logo{font-size:1.5rem;font-weight:700;letter-spacing:.08em;color:var(--green)}
+  .logo span{color:var(--ivory)}
+  nav ul{list-style:none;display:flex;gap:2rem}
+  nav a{color:var(--ivory);text-decoration:none;font-size:.9rem;opacity:.7;transition:opacity .3s}
+  nav a:hover{opacity:1;color:var(--green)}
+
+  /* HERO */
+  #hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:6rem 2rem 4rem}
+  .hero-tag{background:rgba(80,185,100,.12);border:1px solid rgba(80,185,100,.3);color:var(--green);font-size:.8rem;letter-spacing:.15em;padding:.4rem 1.2rem;border-radius:999px;margin-bottom:2rem;display:inline-block}
+  h1{font-size:clamp(2.5rem,6vw,5rem);font-weight:800;line-height:1.1;letter-spacing:-.02em;max-width:800px}
+  h1 .accent{color:var(--green)}
+  .hero-sub{margin:1.5rem 0 2.5rem;font-size:1.1rem;color:var(--gray);max-width:500px;line-height:1.7}
+  .cta-row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+  .btn-primary{background:var(--green);color:#fff;padding:.9rem 2rem;border-radius:8px;text-decoration:none;font-weight:600;font-size:.95rem;transition:background .25s,transform .2s}
+  .btn-primary:hover{background:var(--green-dark);transform:translateY(-2px)}
+  .btn-outline{border:1px solid rgba(246,246,246,.25);color:var(--ivory);padding:.9rem 2rem;border-radius:8px;text-decoration:none;font-size:.95rem;transition:border-color .25s,transform .2s}
+  .btn-outline:hover{border-color:var(--green);transform:translateY(-2px)}
+
+  /* STATS */
+  .stats-bar{background:rgba(80,185,100,.06);border-top:1px solid rgba(80,185,100,.1);border-bottom:1px solid rgba(80,185,100,.1);padding:2rem 3rem;display:flex;justify-content:center;gap:4rem;flex-wrap:wrap}
+  .stat{text-align:center}
+  .stat-num{font-size:2rem;font-weight:800;color:var(--green)}
+  .stat-label{font-size:.8rem;color:var(--gray);margin-top:.2rem;letter-spacing:.05em}
+
+  /* SERVICES */
+  #services{padding:6rem 3rem}
+  .section-label{color:var(--green);font-size:.8rem;letter-spacing:.2em;margin-bottom:.8rem}
+  .section-title{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;margin-bottom:.8rem}
+  .section-sub{color:var(--gray);font-size:1rem;margin-bottom:3rem;max-width:500px}
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;max-width:1100px;margin:0 auto}
+  .service-card{background:rgba(246,246,246,.04);border:1px solid rgba(246,246,246,.08);border-radius:16px;padding:2rem;transition:border-color .3s,background .3s,transform .3s;cursor:default}
+  .service-card:hover{border-color:rgba(80,185,100,.4);background:rgba(80,185,100,.06);transform:translateY(-6px)}
+  .svc-icon{width:48px;height:48px;background:rgba(80,185,100,.12);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem;font-size:1.4rem}
+  .svc-title{font-size:1.1rem;font-weight:700;margin-bottom:.5rem}
+  .svc-desc{color:var(--gray);font-size:.88rem;line-height:1.65}
+  .svc-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+  .tag{background:rgba(80,185,100,.1);color:var(--green);font-size:.72rem;padding:.25rem .6rem;border-radius:999px}
+
+  /* PROCESS */
+  #process{padding:6rem 3rem;background:rgba(246,246,246,.02)}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;max-width:1000px;margin:0 auto;position:relative}
+  .step{text-align:center;padding:2rem 1.5rem}
+  .step-num{width:56px;height:56px;background:var(--green);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;font-weight:800;margin:0 auto 1.2rem}
+  .step-name{font-size:1rem;font-weight:700;margin-bottom:.5rem}
+  .step-desc{color:var(--gray);font-size:.85rem;line-height:1.6}
+
+  /* PORTFOLIO */
+  #work{padding:6rem 3rem}
+  .work-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;max-width:1100px;margin:0 auto}
+  .work-card{border-radius:16px;overflow:hidden;border:1px solid rgba(246,246,246,.08);background:rgba(246,246,246,.03);transition:transform .3s}
+  .work-card:hover{transform:translateY(-6px)}
+  .work-thumb{height:160px;display:flex;align-items:center;justify-content:center;font-size:3rem}
+  .work-info{padding:1.2rem}
+  .work-title{font-weight:700;margin-bottom:.3rem}
+  .work-type{color:var(--green);font-size:.8rem}
+
+  /* CTA SECTION */
+  #contact{padding:7rem 3rem;text-align:center}
+  .cta-box{background:rgba(80,185,100,.07);border:1px solid rgba(80,185,100,.2);border-radius:24px;padding:4rem 3rem;max-width:700px;margin:0 auto}
+  .cta-title{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:700;margin-bottom:1rem}
+  .cta-sub{color:var(--gray);margin-bottom:2rem;line-height:1.7}
+  .contact-links{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem}
+  .contact-chip{display:flex;align-items:center;gap:.5rem;background:rgba(246,246,246,.06);border:1px solid rgba(246,246,246,.12);padding:.6rem 1.2rem;border-radius:999px;font-size:.85rem;color:var(--ivory);text-decoration:none;transition:border-color .2s}
+  .contact-chip:hover{border-color:var(--green);color:var(--green)}
+
+  /* FOOTER */
+  footer{border-top:1px solid rgba(246,246,246,.08);padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+  footer .logo{font-size:1.1rem}
+  footer p{color:var(--gray);font-size:.8rem}
+
+  /* SCROLL ANIMATIONS */
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<canvas id="bg"></canvas>
+
+<nav>
+  <div class="logo">GROW<span>VA</span></div>
+  <ul>
+    <li><a href="#services">الخدمات</a></li>
+    <li><a href="#process">المنهجية</a></li>
+    <li><a href="#work">أعمالنا</a></li>
+    <li><a href="#contact">تواصل</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-tag">Growth By Design ✦</div>
+  <h1>بنبني <span class="accent">الـ Brand</span><br>من الصفر لحد ما يطير</h1>
+  <p class="hero-sub">من الهوية البصرية والموقع للتصوير الاحترافي والطباعة وحتى حسابات البيع على أمازون — كل حاجة في مكان واحد.</p>
+  <div class="cta-row">
+    <a href="#services" class="btn-primary">اعرف الخدمات</a>
+    <a href="#contact" class="btn-outline">تواصل معنا</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar reveal">
+  <div class="stat"><div class="stat-num">6+</div><div class="stat-label">خدمات متكاملة</div></div>
+  <div class="stat"><div class="stat-num">100%</div><div class="stat-label">تسليم في الوقت</div></div>
+  <div class="stat"><div class="stat-num">∞</div><div class="stat-label">امكانية النمو</div></div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="section-label">/ خدماتنا</div>
+    <h2 class="section-title">كل اللي محتاجه<br>لبناء براند حقيقي</h2>
+    <p class="section-sub">مش بنبيع خدمة — بنبني infrastructure للنمو</p>
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <div class="svc-icon">🌐</div>
+        <div class="svc-title">تصميم المواقع</div>
+        <div class="svc-desc">مواقع احترافية على Shopify و WordPress — سريعة، جميلة، وبتحول الزوار لعملاء.</div>
+        <div class="svc-tags"><span class="tag">Shopify</span><span class="tag">WordPress</span><span class="tag">UI/UX</span></div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="svc-icon">📸</div>
+        <div class="svc-title">تصوير المنتجات</div>
+        <div class="svc-desc">صور وفيديوهات احترافية بتخلي منتجك يتكلم — studio shots و lifestyle photography.</div>
+        <div class="svc-tags"><span class="tag">فوتو</span><span class="tag">فيديو</span><span class="tag">Reels</span></div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="svc-icon">✏️</div>
+        <div class="svc-title">هوية بصرية & لوجو</div>
+        <div class="svc-desc">شخصية بصرية قوية تميزك — لوجو، ألوان، خطوط، وبراند بوك كامل.</div>
+        <div class="svc-tags"><span class="tag">Logo</span><span class="tag">Brand Guide</span><span class="tag">Design</span></div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="svc-icon">🖨️</div>
+        <div class="svc-title">طباعة & مطبوعات</div>
+        <div class="svc-desc">كروت، كتالوجات، ستيكرز، بانرات — كل أنواع الطباعة بجودة تحكي.</div>
+        <div class="svc-tags"><span class="tag">كروت</span><span class="tag">كتالوج</span><span class="tag">بانر</span></div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="svc-icon">📦</div>
+        <div class="svc-title">Amazon Seller Account</div>
+        <div class="svc-desc">بنبني حساب أمازون من الصفر — listings، SEO، صور المنتج، وإدارة الأكونت.</div>
+        <div class="svc-tags"><span class="tag">Amazon FBA</span><span class="tag">Listing</span><span class="tag">SEO</span></div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="svc-icon">📱</div>
+        <div class="svc-title">Social Media & Content</div>
+        <div class="svc-desc">محتوى يتكلم بلغة جمهورك — تصميم وكتابة وجدول نشر منظم.</div>
+        <div class="svc-tags"><span class="tag">Instagram</span><span class="tag">TikTok</span><span class="tag">Content</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div style="max-width:1000px;margin:0 auto;text-align:center">
+    <div class="section-label reveal">/ المنهجية</div>
+    <h2 class="section-title reveal">4 مراحل من الفكرة للنمو</h2>
+    <div class="steps">
+      <div class="step reveal"><div class="step-num">1</div><div class="step-name">START</div><div class="step-desc">بنفهم البراند، الهدف، والسوق</div></div>
+      <div class="step reveal"><div class="step-num">2</div><div class="step-name">BUILD</div><div class="step-desc">بنبني كل عناصر الهوية والتواجد الرقمي</div></div>
+      <div class="step reveal"><div class="step-num">3</div><div class="step-name">SCALE</div><div class="step-desc">بنوسّع — أمازون، سوشيال، إعلانات</div></div>
+      <div class="step reveal"><div class="step-num">4</div><div class="step-name">GROW</div><div class="step-desc">بنتابع، بنحسّن، وبنكبّر معاك</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="section-label reveal">/ أعمالنا</div>
+    <h2 class="section-title reveal">من شغلنا الأخير</h2>
+    <p class="section-sub reveal">← هنا بتحط صور شغلك الحقيقي</p>
+    <div class="work-grid">
+      <div class="work-card reveal"><div class="work-thumb" style="background:rgba(80,185,100,.1)">🛒</div><div class="work-info"><div class="work-title">موقع Shopify — Fashion Brand</div><div class="work-type">Web Design</div></div></div>
+      <div class="work-card reveal"><div class="work-thumb" style="background:rgba(80,185,100,.07)">📸</div><div class="work-info"><div class="work-title">تصوير منتجات — Skincare</div><div class="work-type">Photography</div></div></div>
+      <div class="work-card reveal"><div class="work-thumb" style="background:rgba(80,185,100,.05)">✏️</div><div class="work-info"><div class="work-title">هوية بصرية — Food Brand</div><div class="work-type">Branding</div></div></div>
+      <div class="work-card reveal"><div class="work-thumb" style="background:rgba(80,185,100,.09)">📦</div><div class="work-info"><div class="work-title">Amazon Account — Electronics</div><div class="work-type">E-commerce</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact">
+  <div class="cta-box reveal">
+    <h2 class="cta-title">جاهز تبني براندك؟</h2>
+    <p class="cta-sub">سواء بتبدأ من الصفر أو عندك بيزنس وعايز تطوره — احنا هنا نبني معاك.</p>
+    <a href="mailto:growva.eg@gmail.com" class="btn-primary">ابدأ دلوقتي</a>
+    <div class="contact-links">
+      <a href="https://instagram.com/growva_eg" class="contact-chip">📷 @growva_eg</a>
+      <a href="https://tiktok.com/@growva_eg" class="contact-chip">🎵 @growva_eg</a>
+      <a href="https://linkedin.com/company/growva-studio" class="contact-chip">💼 LinkedIn</a>
+      <a href="mailto:growva.eg@gmail.com" class="contact-chip">✉️ growva.eg@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">GROW<span style="color:var(--ivory)">VA</span></div>
+  <p>Growth By Design © 2025</p>
+</footer>
+
+<script>
+/* === 3D PARTICLE BACKGROUND === */
+const canvas = document.getElementById('bg');
+const ctx = canvas.getContext('2d');
+let W, H, pts = [], lines = [];
+const GREEN = '#50B964';
+
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+resize();
+window.addEventListener('resize',resize);
+
+for(let i=0;i<90;i++){
+  pts.push({
+    x:Math.random()*2000-1000,y:Math.random()*1200-600,z:Math.random()*800+100,
+    vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,vz:(Math.random()-.5)*.2,
+    size:Math.random()*2+.5
+  });
+}
+
+let mx=0,my=0;
+window.addEventListener('mousemove',e=>{mx=(e.clientX/W-.5)*60;my=(e.clientY/H-.5)*40});
+
+function project(x,y,z){
+  const f=600/(z);
+  return{px:(x+mx)*f+W/2,py:(y+my)*f+H/2,scale:f};
+}
+
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  const visible=[];
+  for(const p of pts){
+    p.x+=p.vx;p.y+=p.vy;p.z+=p.vz;
+    if(p.z<50)p.z=900;if(p.z>900)p.z=50;
+    if(p.x>1000)p.x=-1000;if(p.x<-1000)p.x=1000;
+    if(p.y>700)p.y=-700;if(p.y<-700)p.y=700;
+    const{px,py,scale}=project(p.x,p.y,p.z);
+    if(px>-50&&px<W+50&&py>-50&&py<H+50)visible.push({...p,px,py,scale});
+  }
+
+  /* connections */
+  for(let i=0;i<visible.length;i++){
+    for(let j=i+1;j<visible.length;j++){
+      const a=visible[i],b=visible[j];
+      const d=Math.hypot(a.px-b.px,a.py-b.py);
+      if(d<120){
+        ctx.beginPath();
+        ctx.strokeStyle=`rgba(80,185,100,${.15*(1-d/120)})`;
+        ctx.lineWidth=.5;
+        ctx.moveTo(a.px,a.py);ctx.lineTo(b.px,b.py);ctx.stroke();
+      }
+    }
+  }
+
+  /* dots */
+  for(const p of visible){
+    const op=Math.min(1,p.scale*1.5);
+    ctx.beginPath();
+    ctx.arc(p.px,p.py,p.size*p.scale*1.2,0,Math.PI*2);
+    ctx.fillStyle=`rgba(80,185,100,${op*.6})`;
+    ctx.fill();
+  }
+  requestAnimationFrame(draw);
+}
+draw();
+
+/* === SCROLL REVEAL === */
+const reveals=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
+},{threshold:.12});
+reveals.forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
